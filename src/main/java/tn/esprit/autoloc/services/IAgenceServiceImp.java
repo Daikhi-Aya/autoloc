@@ -82,4 +82,10 @@ public class IAgenceServiceImp implements IAgenceService {
     }
 
 
+    // Atelier 7
+    @Override
+    public List<Agence> consulterAgencesParVille(String ville) {
+        return agenceRepository.findByVille(ville);
+    }
+
 }

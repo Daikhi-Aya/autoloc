@@ -18,6 +18,10 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.concurrent.TimeUnit;
 
+import tn.esprit.autoloc.entities.enums.CategorieVehicule;
+import tn.esprit.autoloc.entities.enums.StatutVehicule;
+import java.math.BigDecimal;
+
 @Service
 @AllArgsConstructor
 @Slf4j
@@ -105,5 +109,37 @@ public class IVehiculeServiceImp implements IVehiculeService {
         log.info("========================================================");
     }
 
+
+    // ===================== Atelier 7 – Keywords =====================
+
+    // Scénario 1 (déjà présent dans ton projet)
+    @Override
+    public List<Vehicule> consulterVehiculesParMarque(String marque) {
+        return vehiculeRepository.findByMarque(marque);
+    }
+
+    // Scénario 5 : la marque CONTIENT une chaîne
+    @Override
+    public List<Vehicule> rechercherVehiculesParMarqueContenant(String chaine) {
+        return vehiculeRepository.findByMarqueContainingIgnoreCase(chaine);
+    }
+
+    // Scénario 8 : tarif SUPÉRIEUR à une valeur
+    @Override
+    public List<Vehicule> consulterVehiculesTarifSuperieurA(BigDecimal tarif) {
+        return vehiculeRepository.findByTarifJournalierGreaterThan(tarif);
+    }
+
+    // Scénario 11 : une marque ET le statut DISPONIBLE
+    @Override
+    public List<Vehicule> consulterVehiculesDisponiblesParMarque(String marque) {
+        return vehiculeRepository.findByMarqueAndStatut(marque, StatutVehicule.DISPONIBLE);
+    }
+
+    // Scénario 17 : les disponibles, triés par tarif croissant
+    @Override
+    public List<Vehicule> consulterVehiculesDisponiblesTriesParTarif() {
+        return vehiculeRepository.findByStatutOrderByTarifJournalierAsc(StatutVehicule.DISPONIBLE);
+    }
 
 }

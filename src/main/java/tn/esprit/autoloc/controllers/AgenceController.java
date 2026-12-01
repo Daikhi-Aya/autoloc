@@ -7,6 +7,7 @@ import tn.esprit.autoloc.services.IAgenceService;
 
 import java.util.List;
 
+
 @RestController
 @AllArgsConstructor
 @RequestMapping("agence")
@@ -41,6 +42,12 @@ public class AgenceController {
     @PostMapping("/ajouterAgenceEtAffecterVehicules")
     public Agence ajouterAgenceEtAffecterVehicules(@RequestBody Agence agence) {
         return agenceService.ajouterAgenceEtAffecterVehicules(agence);
+    }
+
+    // Scénario 4
+    @GetMapping("/getByVille/{ville}")
+    public List<Agence> getAgencesByVille(@PathVariable String ville) {
+        return agenceService.consulterAgencesParVille(ville);
     }
 
 }
