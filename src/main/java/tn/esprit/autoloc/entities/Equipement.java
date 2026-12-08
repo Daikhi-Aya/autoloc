@@ -3,6 +3,7 @@ package tn.esprit.autoloc.entities;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
+import com.fasterxml.jackson.annotation.JsonIgnore;   // Atelier 8
 
 import java.util.ArrayList;
 import java.util.List;
@@ -21,6 +22,7 @@ public class Equipement {
     String libelle;
 
     // cote inverse de la relation N-N (pas de table de jointure ici, deja cote Vehicule)
+    @JsonIgnore   // Atelier 8
     @ManyToMany(mappedBy = "equipements", fetch = FetchType.LAZY)
     List<Vehicule> vehicules = new ArrayList<>();
 }

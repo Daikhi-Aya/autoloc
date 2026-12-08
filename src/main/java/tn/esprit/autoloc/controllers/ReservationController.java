@@ -37,4 +37,13 @@ public class ReservationController {
     public void deleteById(@PathVariable Long idReservation) {
         reservationService.supprimerReservationById(idReservation);
     }
+
+    // ===================== Atelier 8 – JPQL =====================
+
+    // Méthode 2
+    // GET http://localhost:8081/reservation/getByClient/1
+    @GetMapping("/getByClient/{idClient}")
+    public List<Reservation> getReservationsByClient(@PathVariable Long idClient) {
+        return reservationService.getReservationsByClient(idClient);
+    }
 }

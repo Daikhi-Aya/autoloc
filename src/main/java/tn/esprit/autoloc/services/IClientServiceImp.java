@@ -37,4 +37,12 @@ public class IClientServiceImp implements IClientService {
     public void supprimerClientById(Long idClient) {
         clientRepository.deleteById(idClient);
     }
+
+    // ===================== Atelier 8 – JPQL =====================
+
+    // Méthode 4 : nombre de réservations de chaque client
+    @Override
+    public List<Object[]> countReservationsByClient() {
+        return clientRepository.countReservationsByClient();
+    }
 }

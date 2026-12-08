@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 import tn.esprit.autoloc.entities.enums.StatutReservation;
+import com.fasterxml.jackson.annotation.JsonIgnore;  // Atelier 8
 
 import java.time.LocalDate;
 
@@ -35,6 +36,7 @@ public class Reservation {
     Vehicule vehicule;
 
     // 1 Reservation -> 1 Contrat (cote inverse, Contrat porte la cle etrangere)
+    @JsonIgnore    // Atelier 8
     @OneToOne(mappedBy = "reservation")
     Contrat contrat;
 }

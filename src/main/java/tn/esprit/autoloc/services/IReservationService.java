@@ -10,4 +10,7 @@ public interface IReservationService {
     List<Reservation> consulterReservations();
     Reservation consulterReservationById(Long idReservation);
     void supprimerReservationById(Long idReservation);
+
+    // ===== Atelier 8 – JPQL =====
+    List<Reservation> getReservationsByClient(Long idClient);
 }

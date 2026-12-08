@@ -32,4 +32,8 @@ public interface IVehiculeService {
     // Scénario 17
     List<Vehicule> consulterVehiculesDisponiblesTriesParTarif();
 
+
+    // ===== Atelier 8 : JPQL =====
+    List<Vehicule> getVehiculesByAgence(Long idAgence);
+
 }

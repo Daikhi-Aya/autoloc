@@ -50,4 +50,13 @@ public class AgenceController {
         return agenceService.consulterAgencesParVille(ville);
     }
 
+    // ===================== Atelier 8 – JPQL =====================
+
+    // Méthode 3
+    // GET http://localhost:8081/agence/countVehicules
+    @GetMapping("/countVehicules")
+    public List<Object[]> countVehiculesByAgence() {
+        return agenceService.countVehiculesByAgence();
+    }
+
 }

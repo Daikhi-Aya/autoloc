@@ -89,4 +89,14 @@ public class VehiculeController {
     public List<Vehicule> getVehiculesDisponiblesTriesParTarif() {
         return vehiculeService.consulterVehiculesDisponiblesTriesParTarif();
     }
+
+
+    // ===================== Atelier 8 : JPQL =====================
+
+    // méthode 1
+    // GET http://localhost:8081/vehicule/getByAgence/3
+    @GetMapping("/getByAgence/{idAgence}")
+    public List<Vehicule> getVehiculesByAgence(@PathVariable Long idAgence) {
+        return vehiculeService.getVehiculesByAgence(idAgence);
+    }
 }

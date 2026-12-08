@@ -88,4 +88,11 @@ public class IAgenceServiceImp implements IAgenceService {
         return agenceRepository.findByVille(ville);
     }
 
+    // ===================== Atelier 8 – JPQL =====================
+
+    // Méthode 3 : nombre de véhicules de chaque agence
+    @Override
+    public List<Object[]> countVehiculesByAgence() {
+        return agenceRepository.countVehiculesByAgence();
+    }
 }

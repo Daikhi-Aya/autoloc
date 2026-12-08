@@ -5,6 +5,8 @@ import lombok.*;
 import lombok.experimental.FieldDefaults;
 import tn.esprit.autoloc.entities.enums.CategorieVehicule;
 import tn.esprit.autoloc.entities.enums.StatutVehicule;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;  // Atelier 8
+
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -16,6 +18,7 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)//pour nest pas cree private pour chaque attrébut
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})      // Atelier 8
 public class Vehicule {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

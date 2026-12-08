@@ -37,4 +37,13 @@ public class ClientController {
     public void deleteById(@PathVariable Long idClient) {
         clientService.supprimerClientById(idClient);
     }
+
+    // ===================== Atelier 8 – JPQL =====================
+
+    // Méthode 4
+    // GET http://localhost:8081/client/countReservations
+    @GetMapping("/countReservations")
+    public List<Object[]> countReservationsByClient() {
+        return clientService.countReservationsByClient();
+    }
 }

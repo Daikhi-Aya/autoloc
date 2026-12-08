@@ -142,4 +142,13 @@ public class IVehiculeServiceImp implements IVehiculeService {
         return vehiculeRepository.findByStatutOrderByTarifJournalierAsc(StatutVehicule.DISPONIBLE);
     }
 
+
+    // ===================== Atelier 8 : JPQL =====================
+
+    // méthode 1 : véhicules d'une agence donnée
+    @Override
+    public List<Vehicule> getVehiculesByAgence(Long idAgence) {
+        return vehiculeRepository.getVehiculesByAgence(idAgence);
+    }
+
 }

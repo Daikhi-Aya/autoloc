@@ -6,6 +6,9 @@ import tn.esprit.autoloc.entities.enums.CategorieVehicule;
 import tn.esprit.autoloc.entities.enums.StatutVehicule;
 import java.math.BigDecimal;
 
+import org.springframework.data.jpa.repository.Query;  //Atelier 8
+import org.springframework.data.repository.query.Param;  // AATELIER 8
+
 import java.util.List;
 
 public interface VehiculeRepository extends JpaRepository<Vehicule, Long> {
@@ -34,4 +37,11 @@ public interface VehiculeRepository extends JpaRepository<Vehicule, Long> {
     List<Vehicule> findByCategorie(CategorieVehicule categorie);
 
     List<Vehicule> findByStatut(StatutVehicule statut);
+
+
+    // ===================== Atelier 8 : JPQL =====================
+
+    // méthode 1 : véhicules appartenant à une agence donnée
+    @Query("SELECT v FROM Vehicule v JOIN v.agence a WHERE a.id = :idAgence")
+    List<Vehicule> getVehiculesByAgence(@Param("idAgence") Long idAgence);
 }

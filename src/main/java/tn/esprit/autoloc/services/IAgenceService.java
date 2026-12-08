@@ -14,4 +14,7 @@ public interface IAgenceService {
     Agence ajouterAgenceEtAffecterVehicules(Agence agence);
 
     List<Agence> consulterAgencesParVille(String ville);
+
+    // ===== Atelier 8 – JPQL =====
+    List<Object[]> countVehiculesByAgence();
 }
